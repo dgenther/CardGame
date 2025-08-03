@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://vy4nlyn7c4ee"]
+
+[ext_resource type="Script" uid="uid://u1udg8tb1oy" path="res://Scripts/Card.gd" id="1_3p273"]
+[ext_resource type="Texture2D" uid="uid://wfw3feq4sfds" path="res://assets/back_blue.png" id="1_q2v6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8e7s3"]
+size = Vector2(140, 190)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3p273"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Card" type="Area2D"]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_3p273")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8e7s3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_q2v6s")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_3p273")
+
+[connection signal="mouse_entered" from="." to="." method="m_enter_card_area"]
+[connection signal="mouse_exited" from="." to="." method="m_exit_card_area"]

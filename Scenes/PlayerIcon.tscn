@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwbe1hy1gry1n"]
+
+[ext_resource type="Texture2D" uid="uid://cmcabrncslw8y" path="res://Assets-Godot-Multiplayer-Lobby/Godot Multiplayer Lobby - Assets/Sprites/tile_0090.png" id="1_l12c4"]
+
+[node name="PlayerIcon" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("1_l12c4")
